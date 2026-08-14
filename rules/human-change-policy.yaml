@@ -1,0 +1,32 @@
+schema_version: astraheal.human-change-policy/v1
+name: framework-foundation-change-policy
+default: deny_without_explicit_approval
+auto_writable_when_architecture_allows:
+  - 'src/test/specs/<module>/**/*.spec.ts'
+  - 'src/main/pages/<module>/**/*.page.ts'
+  - 'src/test/resources/testData/<module>/**/*'
+  - 'src/test/features/<module>/**/*.feature when an approved/existing Cucumber runtime defines this layout'
+  - 'src/test/step-definitions/<module>/**/*.ts when an approved/existing Cucumber runtime defines this layout'
+proposal_only:
+  - package.json
+  - package-lock.json
+  - playwright.config.ts
+  - playwright.config.js
+  - tsconfig.json
+  - cucumber.js
+  - cucumber.mjs
+  - global-setup.ts
+  - global-teardown.ts
+  - '**/base.page.ts'
+  - '**/test-fixture.ts'
+  - '**/reporters/**'
+never_auto_write:
+  - node_modules/**
+  - reports/**
+  - test-results/**
+  - playwright-report/**
+  - .git/**
+  - .qa-cache/**
+  - .aiqa-history/backups/**
+  - '**/*.js when a same-stem .ts source exists'
+approval_token: FRAMEWORK_UPDATE_APPROVED
